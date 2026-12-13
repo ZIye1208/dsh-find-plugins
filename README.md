@@ -38,8 +38,11 @@ dsh plugin --profile <你的 profile> add dsh-find-plugins
 
 然后重启 DSH。agent 就多了一个工具 `find_dsh_plugins`。
 
-需要 DSH 0.1.5-rc.2 起、0.3.0 之前（含预发布）与 Node ≥ 22。范围写在 manifest 的 `engines.dsh`
-里，`dsh plugin` 会在安装前核对，对不上时直接报出准确范围；当前桌面版 `0.2.1-rc.2` 是已实测的版本。
+需要 DSH 0.1.5-rc.2 起、0.4.0 之前（含预发布）与 Node ≥ 22。范围写在 manifest 的 `engines.dsh`
+里，`dsh plugin` 会在安装前核对，对不上时直接报出准确范围；`0.3.0-rc.1` 与 `0.2.1-rc.2` 都是实测通过的版本。
+
+> 本版由 fork（ZIye1208/dsh-find-plugins）放出：相对上游 0.3.0 **只放宽了 `engines.dsh` 上界与
+> `dsh-tools` 的 peer 范围**，检索与排序逻辑一行未改。
 
 > `dsh-tools` 提供 `tools` 服务，**必须与宿主共享同一个实例**，所以走 `peerDependencies`
 > 而不是 `dependencies` —— 后者会让 profile 里出现一份副本，覆盖运行时版本、导致服务激活失败。
